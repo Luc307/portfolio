@@ -55,16 +55,15 @@ async function loadWork() {
       const item = document.createElement('figure')
       if (name) {
         const video = document.createElement('video')
-        const title = document.createElement('figcaption')
-        title.textContent = name.replace(/\.[^.]+$/, '').replaceAll('_',' ')
+        const label = name.replace(/\.[^.]+$/, '').replaceAll('_',' ')
         video.controls = video.playsInline = true
         video.preload = 'metadata'
         video.src = 'videos/' + encodeURIComponent(name) + '#t=0.1'
-        video.setAttribute('aria-label',title.textContent)
+        video.setAttribute('aria-label',label)
         video.onplay = () => document.querySelectorAll('video').forEach(v => {
           if (v !== video) v.pause()
         })
-        item.append(video,title)
+        item.append(video)
       } else {
         item.className = 'empty'
         item.textContent = '0' + (gallery.children.length + 1) + ' / Preview coming soon'
